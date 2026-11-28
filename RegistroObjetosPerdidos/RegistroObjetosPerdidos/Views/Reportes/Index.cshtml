@@ -21,7 +21,6 @@
         @foreach (var reporte in Model)
         {
             <div class="col-12 col-md-6 col-lg-4">
-
                 <div class="report-card">
 
                     <div class="report-card-header">
@@ -89,7 +88,15 @@
                     <div class="report-card-footer">
                         <span>Estado</span>
 
-                        <span class="status-badge @(reporte.Estado == "Devuelto" ? "status-returned" : reporte.Estado == "Reclamado" ? "status-claimed" : "status-pending")">
+                        @{
+                            var estadoClase = reporte.Estado == "Devuelto"
+                                ? "status-returned"
+                                : reporte.Estado == "Reclamado"
+                                    ? "status-claimed"
+                                    : "status-pending";
+                        }
+
+                        <span class="status-badge @estadoClase">
                             @reporte.Estado
                         </span>
                     </div>
@@ -105,7 +112,7 @@ else
         <h4>No hay reportes registrados</h4>
         <p>Cuando registres un objeto, aparecerá en esta sección.</p>
 
-        <a asp-action="Create" class="btn btn-primary"
+        <a asp-action="Create" class="btn btn-primary">
             Registrar primer objeto
         </a>
     </div>
